@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Posisi Gig Airi Himari</title>
+<meta name="claude:search" content="Laporan cek posisi gig Fiverr tanpa login untuk satu akun: peta halaman 1 sampai 10 berisi nama keyword per gig, tabel posisi original dan iklan untuk setiap keyword, jumlah love, dan keyword yang memunculkan gig lain dari akun yang sama. Tampilan gelap ungu dengan aksen pink dan biru muda, seperti papan peringkat pencarian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: laporan kerja tim marketing, lugas, angka dulu baru penjelasan.
+   IDEA: papan peringkat pencarian Fiverr, halaman 1 sampai 10 dibaca dari kiri.
+   PICTURE: peta halaman, satu baris per gig, kotak berisi nama keyword di halaman tempat gig muncul, kolom gig tetap di kiri.
+   COLOUR and TYPE: palet Nifty, ungu gelap #0B0420, ungu #20065E, pink #FF7AE0, biru muda #7DD3FC; Bebas Neue + Montserrat.
+   LAYOUT: judul dan temuan, peta halaman, tabel per gig dua kolom, tabel lintas gig, catatan metode. */
+:root{color-scheme:dark;--bg:#0B0420;--deep:#20065E;--violet:#5B2CFF;--pink:#FF7AE0;--sky:#7DD3FC;--ink:#F4F0FF;--soft:#E9DFFF;--mute:rgba(233,223,255,.62);--line:rgba(233,223,255,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep)}
+.brand{font-weight:700;font-size:14px;color:var(--pink);margin-bottom:10px}
+.top h1{font-size:clamp(40px,6vw,56px);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;font-size:14px;color:var(--soft)}
+.meta b{color:#fff;font-weight:600}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 32px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.finds[hidden]{display:none}
+.finds h3{font-size:22px;color:var(--pink);margin-bottom:4px}
+.finds p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<header class="top"><div class="band">
+  <div class="brand">Nifty Studio</div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="finds" id="finds"></div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .band{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+.tab{font:600 14px Montserrat,sans-serif;color:var(--soft);background:transparent;border:1px solid var(--line);padding:8px 18px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:var(--bg)}
+.tab[hidden]{display:none}
+</style>
+<nav class="tabs" aria-label="Halaman laporan"><div class="band" role="tablist">
+  <button class="tab" role="tab" id="tab-posisi" aria-selected="true" aria-controls="pg-posisi">Posisi Gig</button>
+  <button class="tab" role="tab" id="tab-kompetitor" aria-selected="false" aria-controls="pg-kompetitor" hidden>Riset Kompetitor</button>
+  <button class="tab" role="tab" id="tab-rnd" aria-selected="false" aria-controls="pg-rnd" hidden>RND Gig</button>
+</div></nav>
+
+<div id="pg-posisi" role="tabpanel" aria-labelledby="tab-posisi">
+
+<style>
+.map h2{font-size:32px}
+.lead{color:var(--mute);font-size:14px;margin:6px 0 18px;max-width:80ch}
+.mapwrap{overflow-x:auto;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:150px repeat(10,minmax(104px,1fr)) 64px;gap:4px;min-width:1300px;padding-bottom:8px}
+.grid .h{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.grid .h.l,.gname{position:sticky;left:0;z-index:2;background:var(--bg);text-align:start}
+.gname{font-size:13px;font-weight:600;padding:8px 10px 8px 0;display:flex;flex-direction:column;justify-content:center;box-shadow:6px 0 8px -6px rgba(0,0,0,.8)}
+.gname small{font-weight:400;font-size:12px;color:var(--mute)}
+.cell{position:relative;min-height:48px;background:rgba(233,223,255,.06);padding:6px 6px 10px;font-size:12px;line-height:1.3;font-weight:600;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}
+.cell.o1{background:var(--pink);color:var(--bg)}
+.cell.o2{background:rgba(255,122,224,.5);color:#fff}
+.cell .ad{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sky)}
+.grid .loves{font-family:'Bebas Neue',sans-serif;font-size:22px;text-align:right;align-self:center}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:var(--soft)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:18px;height:14px;display:inline-block}
+@media(max-width:600px){.grid{grid-template-columns:112px repeat(10,96px) 52px;min-width:0}.gname{font-size:12px}}
+</style>
+<section class="band map">
+  <h2>Peta halaman 1 sampai 10</h2>
+  <p class="lead">Satu baris untuk satu gig. Nama keyword ditulis di halaman tempat gig pertama kali muncul secara original. Garis biru di bawah kotak berarti gig tampil sebagai iklan di halaman itu; keyword iklannya ada di tabel per gig. Geser ke kanan untuk melihat halaman 6 sampai 10.</p>
+  <div class="mapwrap"><div class="grid" id="grid"></div></div>
+  <div class="key">
+    <span><i class="sw" style="background:var(--pink)"></i>Original, 2 keyword atau lebih</span>
+    <span><i class="sw" style="background:rgba(255,122,224,.5)"></i>Original, 1 keyword</span>
+    <span><i class="sw" style="background:rgba(233,223,255,.06);border-bottom:5px solid var(--sky)"></i>Tampil sebagai iklan</span>
+  </div>
+</section>
+
+<style>
+.rpick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.rpick[hidden]{display:none}.rpick button{font:600 14px Montserrat,sans-serif;padding:10px 18px;border:1px solid #5B2CFF;background:transparent;color:#E9DFFF;cursor:pointer}.rpick button[aria-pressed="true"]{background:#FF7AE0;border-color:#FF7AE0;color:#0B0420}.rgig[hidden]{display:none}
+.gigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:36px 40px}
+.gig{border-top:2px solid var(--pink);padding-top:12px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gh h3{font-size:28px;color:#fff}
+.gh .lv{font-size:14px;color:var(--soft)}
+.gh .lv b{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--pink);font-weight:400;margin-left:4px}
+.gig a{color:var(--sky);font-size:13px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--mute);text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.pg,th.pg{text-align:right;white-space:nowrap;font-weight:700}
+td.pg.p1{color:var(--pink)}td.ad{color:var(--sky)}td.none{color:var(--mute);font-weight:400}
+.chg{font-weight:500;font-size:12px;color:var(--soft);margin-left:4px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.sec h2{font-size:32px;margin-bottom:18px}
+</style>
+<section class="band sec">
+  <h2>Posisi per gig</h2>
+  <div class="gigs" id="gigs"></div>
+</section>
+
+<style>
+.cross{max-width:860px}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.foot p{margin:0 0 8px;max-width:80ch}
+</style>
+<section class="band sec">
+  <h2>Keyword yang memunculkan gig lain</h2>
+  <p class="lead">Keyword milik satu gig yang justru menampilkan gig lain dari akun yang sama. Data ini membantu melihat gig yang saling bersaing.</p>
+  <div class="cross"><table class="stack"><thead><tr><th>Keyword</th><th>Tag milik gig</th><th>Gig yang muncul</th><th class="pg">Original</th><th class="pg">Ads</th></tr></thead><tbody id="cross"></tbody></table></div>
+</section>
+
+<footer class="band foot" id="foot"></footer>
+</div>
+
+<style>
+.ktop .finds{margin-top:0;border-top:0;padding-top:0}
+.sum td.num,.sum th.num{text-align:right;white-space:nowrap}
+.kw{border-top:2px solid var(--pink);padding-top:12px;margin-bottom:44px}
+.kw .gh p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.kw .gh p b{color:var(--pink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:16px;margin-top:14px}
+.card{background:#F4F0FF;color:#1B1030;border:1px solid rgba(233,223,255,.4);display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;font-size:14px;line-height:1.4}
+.card.own{background:#E3F4FF;outline:3px solid var(--sky)}
+.card .rk{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#5B2CFF}
+.card.own .rk{color:#0B5E8A}
+.card .who{display:flex;align-items:center;gap:8px}
+.card .av{width:30px;height:30px;border-radius:50%;background:#20065E;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.card .who a{color:#1B1030;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.card .who a:hover{text-decoration:underline}
+.card .lv{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap;color:#5a4a78}
+.card .ttl{margin:0;color:#3a2d55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .rt{font-weight:700}.card .rt span{font-weight:400;color:#6b5d86}
+.card .pr{font-weight:700;font-size:16px}
+.card .pr small{font-weight:500;font-size:12px;color:#6b5d86;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{background:#5B2CFF;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
+.mets{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.met{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13px;color:#fff;padding:4px 9px;border-radius:4px;white-space:nowrap}
+.met svg{width:15px;height:15px;fill:currentColor}
+.met.q{background:#1E9E57}.met.l{background:#D92D3A}.met.s{background:#E88A12}
+.card .why{font-size:12.5px;color:#4a3d63;border-top:1px solid #d9d0ee;padding-top:8px;margin-top:auto}
+.rec{margin:14px 0 0;padding-left:20px;color:var(--soft);font-size:14px}
+.rec li{margin-bottom:4px}
+.sr{font-variant-numeric:tabular-nums}
+.rec-h{font-size:13px;font-weight:700;color:var(--pink);margin-top:14px}
+</style>
+<div id="pg-kompetitor" role="tabpanel" aria-labelledby="tab-kompetitor" hidden>
+  <section class="band sec ktop">
+    <h2>Temuan riset kompetitor</h2>
+    <p class="lead" id="kmeta"></p>
+    <div class="finds" id="kfinds"></div>
+  </section>
+  <section class="band sec">
+    <h2>Ringkasan per keyword</h2>
+    <div class="scroll"><table class="stack sum"><thead><tr><th>Keyword</th><th>Gig kita</th><th class="num">Posisi gig kita (filter Indonesia)</th><th class="num">Kompetitor di halaman 1</th><th class="num">Iklan</th><th>Antrean tertinggi</th></tr></thead><tbody id="ksum"></tbody></table></div>
+  </section>
+  <section class="band sec">
+    <h2>Kompetitor per keyword</h2>
+    <p class="lead">Kartu pertama (bingkai biru) adalah gig kita sebagai pembanding. Kartu berikutnya adalah 3 sampai 5 kompetitor dengan orders in queue terbanyak. Hijau menunjukkan antrean, merah menunjukkan loves, oranye menunjukkan total review seller. Catatan di bawah kartu adalah analisis dari data yang terbaca, bukan kepastian.</p>
+    <div id="kwlist"></div>
+  </section>
+  <footer class="band foot" id="kfoot"></footer>
+</div>
+
+<style>
+.rgig{border-top:2px solid var(--pink);padding-top:14px;margin-bottom:56px}
+.rgig>.gh p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.rsec{margin-top:28px}
+.rsec>h4{font:700 15px Montserrat,sans-serif;color:var(--pink);margin:0 0 4px}
+.rsec>.hint{font-size:13px;color:var(--mute);margin:0 0 12px;max-width:80ch}
+.freq{display:flex;flex-wrap:wrap;gap:6px}
+.freq span{font-size:13px;font-weight:600;padding:5px 10px;border:1px solid var(--line);color:var(--soft)}
+.freq span b{font-weight:700;color:#fff;margin-left:6px}
+.freq span.main{background:var(--pink);border-color:var(--pink);color:var(--bg)}.freq span.main b{color:var(--bg)}
+.freq span.pick{border-color:var(--sky);color:var(--sky)}
+.ttlbox{background:#F4F0FF;color:#1B1030;padding:16px 18px;font-size:clamp(18px,2.4vw,24px);font-weight:700;line-height:1.45}
+.ttlbox .p{background:#FFE0F7;box-shadow:inset 0 -3px 0 var(--pink)}
+.ttlbox .u{background:#E6DDFF;box-shadow:inset 0 -3px 0 #5B2CFF}
+.ttlbox .k{color:#1B1030}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
+.cnt{font-size:12px;color:var(--mute);margin-top:6px}.cnt.over{color:#FF8A8A;font-weight:700}
+.desc{background:#F4F0FF;color:#1B1030;padding:16px 18px;font-size:15px;line-height:1.6}
+.desc .part{margin:0 0 12px}.desc .part:last-child{margin:0}
+.desc .lbl{display:block;font-size:11px;font-weight:700;color:#8a7aa8;margin-bottom:2px}
+.desc .txt{white-space:pre-line}
+.copy{font:600 13px Montserrat,sans-serif;background:transparent;color:var(--sky);border:1px solid var(--sky);padding:8px 14px;cursor:pointer;margin-top:10px;min-height:40px}
+.copy:focus-visible,.tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pk td,.pk th{font-size:14px}.pk td.num,.pk th.num{text-align:right;white-space:nowrap}
+.faq{list-style:none;margin:0;padding:0;counter-reset:f}
+.faq li{border-bottom:1px solid var(--line);padding:10px 0}
+.faq li b{display:block;color:#fff;font-weight:600}
+.faq li p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.faq li small{font-size:11px;font-weight:700;margin-left:8px;color:var(--sky)}
+.vs td,.vs th{font-size:14px;vertical-align:top}.vs td:first-child{color:var(--mute);white-space:nowrap}
+.vs td.new{color:#fff}
+.notes{margin:0;padding-left:20px;color:var(--soft);font-size:14px}
+</style>
+<div id="pg-rnd" role="tabpanel" aria-labelledby="tab-rnd" hidden>
+  <section class="band sec ktop">
+    <h2>RND gig</h2>
+    <p class="lead" id="rmeta"></p>
+  </section>
+  <section class="band sec"><div class="rpick" id="rpick" hidden></div><div id="rlist"></div></section>
+  <footer class="band foot" id="rfoot"></footer>
+</div>
+
+<script>
+{
+/* ===== DATA LAPORAN: satu-satunya bagian yang diganti setiap cek ===== */
+const DATA = {
+  akun: {nama: "Airi Himari", link: "https://www.fiverr.com/airihimari"},
+  waktu: "9 Desember 2026, 16.20–16.47 WIB",
+  status: "Tidak login (setara incognito)",
+  pembanding: null,
+  temuan: [
+    {judul: "Fakta", isi: "5 dari 10 gig berada di halaman 1 original untuk minimal 1 keyword: Anime PFP, Chibi Emotes, Twitch Emotes, Furry Character, dan Chibi PNG Tuber."},
+    {judul: "Perlu perhatian", isi: "VTuber Model tidak ditemukan untuk kelima keyword-nya. Twitch Panels hanya muncul untuk Panels di halaman 6. Anime Emotes hampir seluruhnya tampil lewat iklan, original hanya di halaman 7 untuk Emotes."},
+    {judul: "Analisis", isi: "Ada gig yang saling makan keyword. Twitch panels, Stream package, dan Twitch banner memunculkan gig Twitch Overlay. Chibi Emotes dan Twitch Emotes memakai 5 tag yang persis sama."}
+  ],
+  gigs: [
+    {nama:"Anime PFP", loves:117, link:"https://www.fiverr.com/airihimari/draw-cute-chibi-character-chibi-anime-art-for-profile-and-vtuber-bb8a",
+     kw:[["Anime pfp",1,[]],["Anime art",7,[]],["Anime illustration",null,[]],["Original character",null,[]],["Pfp",null,[]]]},
+    {nama:"VTuber Model", loves:21, link:"https://www.fiverr.com/airihimari/do-a-professional-vtuber-model-with-live2d-vtuber-rigging-in-anime-art-style",
+     kw:[["Vtuber model",null,[]],["Vtuber",null,[]],["Chibi vtuber",null,[]],["Vtuber rigging",null,[]],["Live2d model",null,[]]],
+     catatan:"Tidak ditemukan sampai halaman 10 untuk kelima keyword."},
+    {nama:"Chibi Emotes", loves:719, link:"https://www.fiverr.com/airihimari/do-chibi-emotes-animated-emotes-badges-for-vtuber-character-twitch-discord",
+     kw:[["Twitch emotes",1,[]],["Vtuber emotes",1,[]],["Chibi emotes",1,[]],["Animated emotes",1,[]],["Emotes",null,[]]]},
+    {nama:"Chibi Character", loves:72, link:"https://www.fiverr.com/airihimari/draw-cute-anime-chibi-character-art-for-pfp-vtuber-stream-and-sticker",
+     kw:[["Chibi illustration",3,[]],["Chibi art",5,[]],["Anime chibi",5,[]],["Chibi character",null,[]],["Cute chibi",null,[]]]},
+    {nama:"Twitch Emotes", loves:31, link:"https://www.fiverr.com/airihimari/do-custom-twitch-emotes-chibi-emotes-animated-emotes-vtuber-emotes-for-stream",
+     kw:[["Twitch emotes",null,[]],["Vtuber emotes",1,[]],["Chibi emotes",1,[]],["Animated emotes",1,[]],["Emotes",2,[]]],
+     catatan:"Memakai 5 tag yang sama dengan Chibi Emotes."},
+    {nama:"Twitch Overlay", loves:3, link:"https://www.fiverr.com/airihimari/draw-twitch-banner-twitch-overlays-animated-overlays-anime-banner-for-you",
+     kw:[["Animated overlay",3,[5,8,9]],["Twitch overlay",2,[5]],["Vtuber overlay",2,[]],["Stream overlay",2,[]],["Overlay",null,[2,10]]]},
+    {nama:"Twitch Panels", loves:2, link:"https://www.fiverr.com/airihimari/make-custom-twitch-panel-twitch-emotes-for-stream",
+     kw:[["Twitch overlay",null,[]],["Twitch banner",null,[]],["Panels",6,[]],["Twitch panels",null,[]],["Stream package",null,[]]]},
+    {nama:"Furry Character", loves:5, link:"https://www.fiverr.com/airihimari/draw-furry-art-anthro-fursona-character-for-pfp-and-character-sheets",
+     kw:[["Furry illustration",1,[2,10]],["Furry art",null,[]],["Furry character",1,[5]],["Furry",null,[]],["Fursona",1,[1,2,3,4,5,6,7,8,9,10]]]},
+    {nama:"Anime Emotes", loves:4, link:"https://www.fiverr.com/airihimari/draw-custom-burnt-peanut-style-twitch-emotes-and-animated-emotes-for-you",
+     kw:[["Twitch emotes",null,[]],["Anime art",null,[]],["Anime emotes",null,[1,2,3,4,5,6,7,8,9,10]],["Stickers",null,[]],["Emotes",7,[6]]]},
+    {nama:"Chibi PNG Tuber", loves:7, link:"https://www.fiverr.com/airihimari/create-chibi-png-tuber-chibi-vtuber-chibi-illustration-for-your-stream",
+     kw:[["Chibi vtuber model",1,[1,2,3,4,5,6,7,8,9,10]],["Chibi illustration",1,[1,2,3,4,5,6,7,8,9,10]],["Chibi vtuber",1,[6]],["Chibi character",4,[7,9]]],
+     catatan:"Halaman gig hanya memuat 4 related tags."}
+  ],
+  lintas: [
+    ["Pfp","Anime PFP","Chibi Character",10,[]],
+    ["Chibi vtuber","VTuber Model","Chibi Emotes",1,[]],
+    ["Chibi vtuber","VTuber Model","Twitch Emotes",2,[]],
+    ["Chibi vtuber model","Chibi PNG Tuber","VTuber Model",8,[]],
+    ["Vtuber emotes","Chibi Emotes, Twitch Emotes","Chibi PNG Tuber",10,[]],
+    ["Vtuber emotes","Chibi Emotes, Twitch Emotes","Anime Emotes",10,[]],
+    ["Animated emotes","Chibi Emotes, Twitch Emotes","Anime Emotes",8,[]],
+    ["Anime emotes","Anime Emotes","Chibi Emotes",1,[]],
+    ["Chibi illustration","Chibi Character, Chibi PNG Tuber","Chibi Emotes",1,[]],
+    ["Chibi character","Chibi Character, Chibi PNG Tuber","Chibi Emotes",2,[]],
+    ["Cute chibi","Chibi Character","Chibi PNG Tuber",8,[]],
+    ["Cute chibi","Chibi Character","Twitch Emotes",10,[]],
+    ["Twitch panels","Twitch Panels","Twitch Overlay",4,[]],
+    ["Stream package","Twitch Panels","Twitch Overlay",3,[]],
+    ["Twitch banner","Twitch Panels","Twitch Overlay",5,[]]
+  ],
+  metode: [
+    "Halaman pencarian dibaca dari browser yang tidak login ke Fiverr, halaman 1 sampai 10 untuk setiap keyword unik (37 keyword, 370 halaman). Keyword diambil dari bagian Related tags di halaman setiap gig, dan love dari angka di samping ikon hati.",
+    "Original adalah halaman pertama gig muncul tanpa label iklan. Ads adalah semua halaman tempat gig muncul dengan label iklan. Tanda - berarti gig tidak ditemukan sampai halaman 10.",
+    "Hasil pencarian Fiverr dapat berbeda menurut lokasi, mata uang, dan waktu. Bandingkan hanya dengan cek yang memakai cara dan lokasi yang sama."
+  ]
+};
+/* ===== AKHIR DATA ===== */
+
+/* ===== DATA KOMPETITOR: diisi oleh skill riset-kompetitor-page1. Biarkan null apabila riset belum dijalankan ===== */
+const DATA_K = null;
+/* ===== AKHIR DATA KOMPETITOR ===== */
+
+/* ===== DATA RND: diisi oleh skill rnd-gig. Biarkan null apabila RND belum dijalankan ===== */
+const DATA_R = null;
+/* ===== AKHIR DATA RND ===== */
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtAds = a => {
+  if (!a || !a.length) return '-';
+  const s = [...new Set(a)].sort((x,y)=>x-y);
+  const run = s.every((n,i) => i === 0 || n === s[i-1] + 1);
+  return run && s.length > 1 ? s[0] + '-' + s[s.length-1] : s.join(', ');
+};
+const chg = (now, prev, lowerIsBetter) => {
+  if (prev == null || now == null || prev === now) return '';
+  const up = lowerIsBetter ? now < prev : now > prev;
+  return `<span class="chg">${up ? '▲' : '▼'} ${lowerIsBetter ? 'dari ' + esc(prev) : Math.abs(now - prev)}</span>`;
+};
+
+const AKUN = (DATA && DATA.akun) || (DATA_K && DATA_K.akun) || (DATA_R && DATA_R.akun) || {nama: '-', link: ''};
+const bagianLap = [DATA && 'cek posisi', DATA_K && 'riset kompetitor', DATA_R && 'RND'].filter(Boolean);
+const judulLap = bagianLap.length > 1 ? bagianLap.slice(0, -1).join(', ') + ' & ' + bagianLap[bagianLap.length - 1] : bagianLap[0] || 'laporan';
+document.getElementById('title').textContent = judulLap.charAt(0).toUpperCase() + judulLap.slice(1) + ' ' + AKUN.nama;
+document.title = judulLap.replace(/(^|\s)\S/g, c => c.toUpperCase()).replace('Rnd', 'RND') + ' ' + AKUN.nama;
+document.getElementById('meta').innerHTML = DATA
+  ? `<span>Akun <b>${esc(AKUN.nama)}</b></span><span>Waktu cek <b>${esc(DATA.waktu)}</b></span><span>Status browser <b>${esc(DATA.status)}</b></span>` + (DATA.pembanding ? `<span>Dibanding <b>${esc(DATA.pembanding)}</b></span>` : '')
+  : `<span>Akun <b>${esc(AKUN.nama)}</b></span>` + (AKUN.link ? `<span><a href="${esc(AKUN.link)}" style="color:var(--sky)">${esc(AKUN.link.replace('https://www.',''))}</a></span>` : '');
+if (DATA) {
+document.getElementById('finds').innerHTML = DATA.temuan.map(t => `<div><h3>${esc(t.judul)}</h3><p>${esc(t.isi)}</p></div>`).join('');
+
+let g = '<div class="h l">Gig</div>' + Array.from({length:10}, (_,i) => `<div class="h">Hal. ${i+1}</div>`).join('') + '<div class="h" style="text-align:right">Loves</div>';
+for (const gig of DATA.gigs) {
+  const none = gig.kw.filter(k => k[1] == null).length;
+  g += `<div class="gname">${esc(gig.nama)}${none ? `<small>${none} dari ${gig.kw.length} tidak ditemukan</small>` : ''}</div>`;
+  for (let p = 1; p <= 10; p++) {
+    const ks = gig.kw.filter(k => k[1] === p).map(k => k[0]);
+    const adk = gig.kw.filter(k => (k[2] || []).includes(p)).map(k => k[0]);
+    const cls = ks.length >= 2 ? 'o1' : ks.length === 1 ? 'o2' : '';
+    const tip = `${gig.nama}, halaman ${p}` + (ks.length ? `. Original: ${ks.join(', ')}` : '') + (adk.length ? `. Iklan: ${adk.join(', ')}` : '');
+    g += `<div class="cell ${cls}" title="${esc(tip)}">${ks.map(k => `<span>${esc(k)}</span>`).join('')}${adk.length ? '<i class="ad"></i>' : ''}</div>`;
+  }
+  g += `<div class="loves">${esc(gig.loves)}</div>`;
+}
+document.getElementById('grid').innerHTML = g;
+
+document.getElementById('gigs').innerHTML = DATA.gigs.map(gig => `
+  <article class="gig">
+    <div class="gh"><h3>${esc(gig.nama)}</h3><span class="lv">Loves<b>${esc(gig.loves)}</b>${chg(gig.loves, gig.lovesPrev, false)}</span></div>
+    <a href="${esc(gig.link)}">${esc(gig.link.replace('https://www.fiverr.com',''))}</a>
+    <table><thead><tr><th>Keyword</th><th class="pg">Original</th><th class="pg">Ads</th></tr></thead><tbody>
+    ${gig.kw.map(k => {
+      const o = k[1], a = fmtAds(k[2]);
+      return `<tr><td>${esc(k[0])}</td><td class="pg ${o === 1 ? 'p1' : o == null ? 'none' : ''}">${o == null ? '-' : esc(o)}${chg(o, k[3], true)}</td><td class="pg ${a === '-' ? 'none' : 'ad'}">${esc(a)}</td></tr>`;
+    }).join('')}
+    </tbody></table>
+    ${gig.catatan ? `<p class="note">${esc(gig.catatan)}</p>` : ''}
+  </article>`).join('');
+
+document.getElementById('cross').innerHTML = DATA.lintas.length
+  ? DATA.lintas.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="pg">${r[3] == null ? '-' : esc(r[3])}</td><td class="pg ${fmtAds(r[4]) === '-' ? 'none' : 'ad'}">${esc(fmtAds(r[4]))}</td></tr>`).join('')
+  : '<tr><td colspan="5" class="none">Tidak ada keyword yang memunculkan gig lain.</td></tr>';
+
+document.getElementById('foot').innerHTML = '<h2 style="font-size:24px;color:var(--soft);margin-bottom:10px">Cara cek</h2>' + DATA.metode.map(m => `<p>${esc(m)}</p>`).join('');
+} else {
+  document.getElementById('tab-posisi').hidden = true;
+  document.getElementById('pg-posisi').hidden = true;
+  document.getElementById('finds').hidden = true;
+}
+/* ===== Halaman Riset Kompetitor ===== */
+const tabs = [['tab-posisi','pg-posisi'],['tab-kompetitor','pg-kompetitor'],['tab-rnd','pg-rnd']];
+const show = id => { for (const [t,p] of tabs) { const on = p === id; document.getElementById(t).setAttribute('aria-selected', on); document.getElementById(p).hidden = !on; } document.getElementById('finds').hidden = id !== 'pg-posisi'; };
+for (const [t,p] of tabs) document.getElementById(t).addEventListener('click', () => { show(p); history.replaceState(null, '', '#' + p.slice(3)); window.scrollTo(0, 0); });
+if (DATA_K) {
+  document.getElementById('tab-kompetitor').hidden = false;
+  const lvl = v => ({level_one_seller:'Level 1', level_two_seller:'Level 2', top_rated_seller:'Top Rated', new_seller:'New seller', pro:'Pro'}[v] || v || '-');
+  const num = v => v == null ? '-' : Number(v).toLocaleString('id-ID');
+  document.getElementById('kmeta').textContent = `Waktu riset ${DATA_K.waktu} · Filter lokasi seller ${DATA_K.filter} · ${DATA_K.keyword.length} keyword halaman 1`;
+  document.getElementById('kfinds').innerHTML = DATA_K.temuan.map(t => `<div><h3>${esc(t.judul)}</h3><p>${esc(t.isi)}</p></div>`).join('');
+  document.getElementById('ksum').innerHTML = DATA_K.keyword.map(k => {
+    const comp = k.kompetitor.filter(c => !c.milikKita);
+    const top = [...comp].sort((a,b) => (b.antrean ?? -1) - (a.antrean ?? -1))[0];
+    return `<tr><td>${esc(k.keyword)}</td><td>${esc(k.gigKita)}</td><td class="num">${k.posisiKita == null ? '-' : '#' + esc(k.posisiKita)}</td><td class="num">${k.jumlahDicek ?? comp.length}</td><td class="num">${k.jumlahIklan ?? comp.filter(c => c.tipe === 'ad').length}</td><td>${top ? esc(top.nama) + ' (' + num(top.antrean) + ')' : '-'}</td></tr>`;
+  }).join('');
+  const ic = {q:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9h-1.2a2.5 2.5 0 0 0-4.6 0H3zm12 3h3.5L21 12v3h-.8a2.5 2.5 0 0 0-4.6 0H15zM7.5 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm10.4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>', s:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3 6.3 20.3l1.1-6.3L2.8 9.5l6.4-.9z"/></svg>'};
+  const short = v => v == null ? null : v >= 1000 ? (v/1000).toFixed(v >= 10000 ? 0 : 1).replace('.', ',').replace(',0','') + 'k' : String(v);
+  const card = (c, i) => {
+    const mine = !!c.milikKita;
+    const met = (cls, label, v) => v == null ? '' : `<span class="met ${cls}" title="${label}: ${esc(num(v))}">${ic[cls]}<span class="sr">${esc(short(v))}</span></span>`;
+    return `<article class="card ${mine ? 'own' : ''}">
+      <div class="rk"><span>${mine ? 'Gig kita' : 'Antrean terbanyak ke-' + (i)}</span><span>#${esc(c.posisi)} ${c.tipe === 'ad' ? 'Iklan' : 'Organik'}</span></div>
+      <div class="who"><span class="av" aria-hidden="true">${esc((c.nama || '?').trim().charAt(0).toUpperCase())}</span><a href="${esc(c.link)}">${esc(c.nama)}</a><span class="lv">${esc(lvl(c.level))}${c.fiverrChoice ? ", Fiverr's Choice" : ''}</span></div>
+      ${c.judul ? `<p class="ttl">I will ${esc(c.judul)}</p>` : ''}
+      <div class="rt">★ ${c.rating == null ? '-' : esc(c.rating)} <span>(${num(c.review)})</span></div>
+      <div class="pr">From US$${c.harga == null ? '-' : esc(c.harga)}<small>${c.durasi == null ? '' : esc(c.durasi) + ' hari'}</small></div>
+      ${c.tags && c.tags.length ? `<div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="mets">${met('q','Orders in queue',c.antrean)}${met('l','Loves',c.loves)}${met('s','Total review seller',c.reviewSeller)}</div>
+      ${!mine && c.alasan ? `<p class="why">${esc(c.alasan)}</p>` : ''}
+    </article>`;
+  };
+  document.getElementById('kwlist').innerHTML = DATA_K.keyword.map(k => {
+    const own = k.kompetitor.filter(c => c.milikKita).sort((a,b) => a.posisi - b.posisi);
+    const comp = k.kompetitor.filter(c => !c.milikKita).sort((a,b) => (b.antrean ?? -1) - (a.antrean ?? -1) || (b.review ?? 0) - (a.review ?? 0)).slice(0,5);
+    return `<article class="kw">
+      <div class="gh"><div><h3>${esc(k.keyword)}</h3><p>Gig kita: <b>${esc(k.gigKita)}</b>${k.posisiKita == null ? ', tidak muncul dengan filter Indonesia' : ', posisi #' + esc(k.posisiKita)}${k.kandidatDibuka ? ', ' + esc(k.kandidatDibuka) + ' kandidat dibuka dari ' + esc(k.jumlahDicek) + ' gig' : ''}</p></div></div>
+      <div class="cards">${own.map(c => card(c, 0)).join('')}${comp.map((c, i) => card(c, i + 1)).join('')}</div>
+      ${k.rekomendasi && k.rekomendasi.length ? `<div class="rec-h">Rekomendasi untuk gig kita</div><ul class="rec">${k.rekomendasi.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    </article>`;
+  }).join('');
+  document.getElementById('kfoot').innerHTML = '<h2 style="font-size:24px;color:var(--soft);margin-bottom:10px">Cara riset</h2>' + DATA_K.metode.map(m => `<p>${esc(m)}</p>`).join('');
+  if (location.hash === '#kompetitor') show('pg-kompetitor');
+}
+
+/* ===== Halaman RND ===== */
+if (DATA_R) {
+  document.getElementById('tab-rnd').hidden = false;
+  const lvlR = v => ({level_one_seller:'Level 1', level_two_seller:'Level 2', top_rated_seller:'Top Rated', new_seller:'New seller'}[v] || v || '-');
+  const numR = v => v == null ? '-' : Number(v).toLocaleString('id-ID');
+  const shortR = v => v == null ? null : v >= 1000 ? (v/1000).toFixed(1).replace('.', ',').replace(',0','') + 'k' : String(v);
+  const icR = {q:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9h-1.2a2.5 2.5 0 0 0-4.6 0H3zm12 3h3.5L21 12v3h-.8a2.5 2.5 0 0 0-4.6 0H15zM7.5 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm10.4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>', s:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3 6.3 20.3l1.1-6.3L2.8 9.5l6.4-.9z"/></svg>'};
+  const metR = (cls, label, v) => v == null ? '' : `<span class="met ${cls}" title="${label}: ${esc(numR(v))}">${icR[cls]}<span>${esc(shortR(v))}</span></span>`;
+  const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const plain = s => String(s ?? '').replace(/\*\*(.+?)\*\*/g, '$1');
+  const cardR = c => `<article class="card">
+      <div class="rk"><span>Benchmark</span><span>#${esc(c.posisi)} ${c.tipe === 'ad' ? 'Iklan' : 'Organik'}</span></div>
+      <div class="who"><span class="av" aria-hidden="true">${esc((c.nama || '?').trim().charAt(0).toUpperCase())}</span><a href="${esc(c.link)}">${esc(c.nama)}</a><span class="lv">${esc(lvlR(c.level))}</span></div>
+      ${c.judul ? `<p class="ttl">I will ${esc(c.judul)}</p>` : ''}
+      <div class="rt">★ ${c.rating == null ? '-' : esc(c.rating)} <span>(${numR(c.review)})</span></div>
+      <div class="pr">From US$${c.harga == null ? '-' : esc(c.harga)}<small>${c.durasi == null ? '' : esc(c.durasi) + ' hari'}</small></div>
+      ${c.tags && c.tags.length ? `<div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="mets">${metR('q','Orders in queue',c.antrean)}${metR('l','Loves',c.loves)}${metR('s','Total review seller',c.reviewSeller)}</div>
+      ${c.catatan ? `<p class="why">${esc(c.catatan)}</p>` : ''}
+    </article>`;
+  const copyBtn = (id, label) => `<button class="copy" type="button" data-copy="${id}">${label}</button>`;
+  const store = {};
+  document.getElementById('rmeta').textContent = `Waktu RND ${DATA_R.waktu}. Hasil adalah draft untuk disetujui Koordinator sebelum gig diubah di Fiverr.`;
+  document.getElementById('rlist').innerHTML = DATA_R.gigs.map((r, gi) => {
+    const ttlTxt = r.judul.bagian.map(b => b[0]).join('');
+    const ttlLen = ('I will ' + ttlTxt).length;
+    const descTxt = r.deskripsi.map(d => plain(d.teks)).join('\n\n');
+    const faqTxt = r.faq.map(f => f.q + '\n' + f.a).join('\n\n');
+    store['t' + gi] = 'I will ' + ttlTxt; store['d' + gi] = descTxt; store['f' + gi] = faqTxt; store['g' + gi] = r.tags.join(', ');
+    const pick = new Set(r.tags.map(t => t.toLowerCase()));
+    return `<article class="rgig">
+      <div class="gh"><div><h3>${esc(r.nama)}</h3><p>Akun ${esc(lvlR(r.levelAkun))}, benchmark ${esc(r.filterLevel)}${r.filterLokasi ? ', seller ' + esc(r.filterLokasi) : ''}, keyword sumber <b style="color:var(--pink)">${esc(r.sumberKeyword)}</b></p></div></div>
+
+      <div class="rsec"><h4>Akun benchmark</h4><p class="hint">Akun setara level yang muncul di halaman 1 keyword sumber, diurutkan dari review terbanyak sebagai perkiraan jumlah order. Akun tanpa order tetap dipakai apabila muncul di halaman 1.</p>
+        <div class="cards">${r.benchmark.map(cardR).join('')}</div></div>
+
+      <div class="rsec"><h4>Frekuensi tag di akun benchmark</h4><p class="hint">Angka menunjukkan jumlah akun benchmark yang memakai tag tersebut. Pink adalah keyword utama, bingkai biru adalah tag yang dipilih.</p>
+        <div class="freq">${r.frekuensiTag.map(([t, n]) => `<span class="${t.toLowerCase() === r.keywordUtama.toLowerCase() ? 'main' : pick.has(t.toLowerCase()) ? 'pick' : ''}">${esc(t)}<b>${esc(n)}</b></span>`).join('')}</div>
+        <p class="hint" style="margin-top:10px">${esc(r.alasanKeyword)}</p></div>
+
+      <div class="rsec"><h4>Judul</h4>
+        <div class="ttlbox">I will ${r.judul.bagian.map(b => `<span class="${b[1] === 'pemanis' ? 'p' : b[1] === 'utama' ? 'u' : 'k'}">${esc(b[0])}</span>`).join('')}</div>
+        <div class="legend"><span><i style="background:#FFE0F7;box-shadow:inset 0 -3px 0 var(--pink)"></i>Kata pemanis</span><span><i style="background:#E6DDFF;box-shadow:inset 0 -3px 0 #5B2CFF"></i>Keyword utama</span><span><i style="background:#F4F0FF"></i>Keyword pendukung</span></div>
+        <p class="cnt ${ttlLen > 80 ? 'over' : ''}">${ttlLen} dari 80 karakter</p>${copyBtn('t' + gi, 'Salin judul')}</div>
+
+      <div class="rsec"><h4>Tag (5)</h4><div class="chips">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>${copyBtn('g' + gi, 'Salin tag')}</div>
+
+      <div class="rsec"><h4>Deskripsi</h4><p class="hint">Teks tebal adalah keyword utama. Saat menempel ke Fiverr, tebalkan bagian ini dengan tombol B di editor.</p>
+        <div class="desc">${r.deskripsi.map(d => `<div class="part"><span class="lbl">${esc(d.bagian)}</span><div class="txt">${bold(d.teks)}</div></div>`).join('')}</div>
+        <p class="cnt ${descTxt.length > 1200 ? 'over' : ''}">${descTxt.length} dari 1.200 karakter</p>${copyBtn('d' + gi, 'Salin deskripsi')}</div>
+
+      <div class="rsec"><h4>Paket dan harga</h4><p class="hint">${esc(r.acuanHarga)}</p>
+        <div class="scroll"><table class="stack pk"><thead><tr><th>Paket</th><th>Nama paket</th><th>Isi paket</th><th class="num">Harga</th><th class="num">Durasi</th><th>Revisi</th></tr></thead><tbody>
+        ${r.paket.map(p => `<tr><td>${esc(p.tingkat)}</td><td><b>${bold(p.nama)}</b></td><td>${bold(p.deskripsi)}<div class="cnt ${plain(p.deskripsi).length > 100 ? 'over' : ''}">${plain(p.deskripsi).length}/100</div></td><td class="num">$${esc(p.harga)}</td><td class="num">${typeof p.durasi === 'number' ? esc(p.durasi) + ' hari' : esc(p.durasi ?? '-')}</td><td>${esc(p.revisi)}</td></tr>`).join('')}
+        </tbody></table></div></div>
+
+      <div class="rsec"><h4>FAQ (10)</h4><ol class="faq">${r.faq.map(f => `<li><b>${esc(f.q)}<small>${f.jenis === 'khusus' ? 'Khusus gig' : 'Template umum'}</small></b><p>${esc(f.a)}</p></li>`).join('')}</ol>${copyBtn('f' + gi, 'Salin FAQ')}</div>
+
+      ${(() => { r.sekarang = r.sekarang || {judul: 'Belum ada (gig baru)', tags: [], harga: []}; return ''; })()}<div class="rsec"><h4>Sekarang dan usulan</h4><div class="scroll"><table class="stack vs"><thead><tr><th>Bagian</th><th>Sekarang</th><th>Usulan</th></tr></thead><tbody>
+        <tr><td>Judul</td><td>${esc(r.sekarang.judul)}</td><td class="new">I will ${esc(ttlTxt)}</td></tr>
+        <tr><td>Tag</td><td>${esc((r.sekarang.tags || []).join(', ') || '-')}</td><td class="new">${esc(r.tags.join(', '))}</td></tr>
+        <tr><td>Harga</td><td>${esc(r.sekarang.harga.length ? r.sekarang.harga.map(h => '$' + h).join(' / ') : '-')}</td><td class="new">${esc(r.paket.map(p => '$' + p.harga).join(' / '))}</td></tr>
+        </tbody></table></div></div>
+
+      ${r.catatan && r.catatan.length ? `<div class="rsec"><h4>Catatan untuk admin</h4><ul class="notes">${r.catatan.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+    </article>`;
+  }).join('');
+  (() => {
+    const arts = [...document.querySelectorAll('#rlist > .rgig')];
+    const pick = document.getElementById('rpick');
+    if (arts.length < 2) return;
+    pick.hidden = false;
+    const show = i => { arts.forEach((a, j) => a.hidden = j !== i); [...pick.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
+    pick.innerHTML = DATA_R.gigs.map((r, i) => `<button type="button" aria-pressed="false">${esc(r.nama)}</button>`).join('');
+    [...pick.children].forEach((b, i) => b.addEventListener('click', () => show(i)));
+    show(arts.length - 1);
+  })();
+
+  document.getElementById('rlist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(store[b.dataset.copy]); b.textContent = 'Tersalin'; }
+    catch (err) { b.textContent = 'Gagal menyalin, blok teks secara manual'; }
+    setTimeout(() => { b.textContent = old; }, 1800);
+  });
+  document.getElementById('rfoot').innerHTML = '<h2 style="font-size:24px;color:var(--soft);margin-bottom:10px">Cara RND</h2>' + DATA_R.metode.map(m => `<p>${esc(m)}</p>`).join('');
+}
+if (location.hash === '#rnd' && DATA_R) show('pg-rnd');
+if (!DATA) show(location.hash === '#rnd' && DATA_R ? 'pg-rnd' : DATA_K ? 'pg-kompetitor' : 'pg-rnd');
+}
+</script>
+</body>
+</html>
