@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Marketplace skill internal Nifty Studio untuk tim Admin Marketing.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "nifty-studio",
       "source": "./plugins/nifty-studio",
       "description": "Skill operasional Nifty Studio: CS bahasa Inggris pemula dan advance (3D dan GFS), balas Mira Headhunter (3D dan GFS), cek posisi gig incognito, riset kompetitor halaman 1, dan RND gig.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
