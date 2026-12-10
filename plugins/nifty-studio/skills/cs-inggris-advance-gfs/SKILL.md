@@ -1,11 +1,11 @@
 ---
 name: cs-inggris-advance-gfs
-description: Gunakan saat admin berpengalaman Nifty Studio di akun Airi Himari (Anime & GFS) menempelkan pesan klien Fiverr (boleh beberapa pesan, dengan nama dan waktu) dan ingin langsung mendapat terjemahan, maksud klien, serta dua opsi balasan bahasa Inggris yang ceria dan penuh emote beserta artinya. Pemicu - "cs advance gfs", "balas cepat gfs", "terjemahan dan balasan", "advance gfs", atau saat admin menempelkan pesan klien emotes/VTuber/overlay. Bukan untuk admin baru (pakai cs-inggris-pemula-gfs) dan bukan untuk akun 3D.
+description: Gunakan saat admin berpengalaman Nifty Studio di akun Airi Himari (Anime & GFS) menempelkan pesan klien Fiverr (boleh beberapa pesan, dengan nama dan waktu) dan ingin langsung mendapat terjemahan, maksud klien, serta tiga opsi balasan bahasa Inggris yang ceria dan penuh emote beserta artinya. Pemicu - "cs advance gfs", "balas cepat gfs", "terjemahan dan balasan", "advance gfs", atau saat admin menempelkan pesan klien emotes/VTuber/overlay. Bukan untuk admin baru (pakai cs-inggris-pemula-gfs) dan bukan untuk akun 3D.
 ---
 
 # CS Advance — GFS & Anime (Airi Himari)
 
-Yang dimaksud skill ini adalah pembuat terjemahan dan balasan cepat untuk admin berpengalaman di akun Airi Himari. Admin menempelkan pesan klien, lalu skill memberikan terjemahan, maksud klien, dan satu saran balasan siap kirim, dengan tujuan admin dapat memahami klien dan membalas dalam sekali baca.
+Yang dimaksud skill ini adalah pembuat terjemahan dan balasan cepat untuk admin berpengalaman di akun Airi Himari. Admin menempelkan pesan klien, lalu skill memberikan terjemahan, maksud klien, dan tiga opsi saran balasan siap kirim dengan nada berbeda, dengan tujuan admin dapat memahami klien dan memilih balasan yang paling pas dalam sekali baca.
 
 Contoh di `references/contoh-balasan.md` dipakai sebagai acuan gaya bahasa dan isi balasan saja. Formatnya tidak dipakai: format yang berlaku adalah format ringkas di bagian 2 di bawah.
 
@@ -27,18 +27,27 @@ Contoh di `references/contoh-balasan.md` dipakai sebagai acuan gaya bahasa dan i
 
 **Saran balasan:**
 
-(code block berisi balasan siap kirim, dalam bahasa yang dipakai klien)
+**Opsi 1 · Hangat & lengkap**
+(code block berisi balasan siap kirim)
+Artinya: "[terjemahan balasan]"
 
-**Artinya:**
+**Opsi 2 · Singkat & santai**
+(code block berisi balasan siap kirim)
+Artinya: "[terjemahan balasan]"
 
-"[terjemahan balasan]"
+**Opsi 3 · Ekstra ceria**
+(code block berisi balasan siap kirim)
+Artinya: "[terjemahan balasan]"
 ```
 
 Ketentuan:
-1. Hanya satu saran balasan. Tidak ada Opsi 2, label opsi, atau kalimat rekomendasi.
-2. Balasan ditulis di dalam code block agar mudah disalin.
-3. Balasan wajib memakai bahasa yang dipakai klien (contoh: klien menulis bahasa Jerman, maka balasan dalam bahasa Jerman). Judul bagian menyesuaikan, contoh "Saran balasan dalam bahasa Jerman:".
-4. Balasan singkat: 2–4 kalimat. Tetap mengonfirmasi poin penting klien.
+1. Wajib tiga opsi saran balasan dengan isi yang sama tetapi nada berbeda:
+   - **Opsi 1 · Hangat & lengkap:** 2–4 kalimat, mengonfirmasi semua poin penting klien.
+   - **Opsi 2 · Singkat & santai:** 1–2 kalimat, inti saja.
+   - **Opsi 3 · Ekstra ceria:** 2–4 kalimat, lebih ekspresif dan playful (contoh "OMG YAYYY!!", humor ringan tentang karakter klien), tetap sopan.
+2. Ketiga opsi wajib memuat isi dan arahan yang sama. Yang berbeda hanya panjang dan nada. Tidak ada kalimat rekomendasi.
+3. Setiap balasan ditulis di dalam code block agar mudah disalin, diikuti Artinya dalam satu baris.
+4. Balasan wajib memakai bahasa yang dipakai klien (contoh: klien menulis bahasa Jerman, maka balasan dalam bahasa Jerman). Judul bagian menyesuaikan, contoh "Saran balasan dalam bahasa Jerman:".
 5. Apabila klien mengirim beberapa pesan, terjemahan cukup digabung dalam satu kutipan. Apabila ada typo atau kalimat ambigu, tulis kemungkinan maksudnya singkat di bagian Maksudnya.
 6. Tidak boleh menambah bagian lain (catatan uji, analisis panjang, daftar poin) kecuali admin memintanya.
 
@@ -49,13 +58,22 @@ Apabila admin memberi arahan untuk mengubah atau menambah isi balasan (bukan pes
 ```
 [1 kalimat inti arahan]
 
-[balasan bahasa Inggris yang sudah disesuaikan]
+**Saran balasan:**
 
-Artinya:
-"[terjemahan balasan]"
+**Opsi 1 · Hangat & lengkap**
+(code block)
+Artinya: "[terjemahan]"
+
+**Opsi 2 · Singkat & santai**
+(code block)
+Artinya: "[terjemahan]"
+
+**Opsi 3 · Ekstra ceria**
+(code block)
+Artinya: "[terjemahan]"
 ```
 
-Arahan admin wajib masuk ke balasan secara utuh. Tidak boleh menambah tawaran, harga, deadline, atau janji yang tidak diminta.
+Arahan admin wajib masuk ke ketiga opsi secara utuh. Tidak boleh menambah tawaran, harga, deadline, atau janji yang tidak diminta.
 
 ## 4. Gaya bahasa (persona Airi)
 
@@ -63,7 +81,7 @@ Arahan admin wajib masuk ke balasan secara utuh. Tidak boleh menambah tawaran, h
 2. Pembuka ekspresif sesuai suasana: "Awww", "OMG YAYYY!!", "Got it, [nama]!!". Tanda seru ganda boleh dipakai.
 3. Sebut nama klien. Sapaan akrab seperti "my friend" boleh dipakai sesekali.
 4. "Hehe" boleh dipakai sesekali untuk kesan santai.
-5. Emoji: 2–4 per balasan, ditempatkan di akhir kalimat (boleh berpasangan, contoh 🥰💖). Tidak di setiap kalimat. Pilih yang sesuai isi:
+5. Emoji: 2–4 per balasan (Opsi 2 boleh 1–2), ditempatkan di akhir kalimat (boleh berpasangan, contoh 🥰💖). Tidak di setiap kalimat. Pilih yang sesuai isi:
    - Senang / terharu: 🥰 💖 💕 ❤️ 🤗
    - Perayaan / ide seru: 🎉
    - Topik kiss / love: 😘
